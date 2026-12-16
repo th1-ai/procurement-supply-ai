@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from core.store import Store, utcnow
+from core.store import Store, sql_name, utcnow
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS supply_items (
@@ -101,7 +101,7 @@ def get_catalog(store: Store) -> list[dict]:
 
 
 def is_seeded(store: Store, table: str) -> bool:
-    row = store.db.execute(f"SELECT COUNT(*) AS n FROM {table}").fetchone()
+    row = store.db.execute(f"SELECT COUNT(*) AS n FROM {sql_name(table)}").fetchone()
     return bool(row and row["n"])
 
 
